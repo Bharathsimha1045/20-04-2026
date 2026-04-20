@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input {
+            padding: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 8px 12px;
+            font-size: 16px;
+            margin-left: 5px;
+            cursor: pointer;
+        }
+
+        /*random color */
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px 30px;
+            border-radius: 10px;
+        }
+
+        .container button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: black;
+            color: white;
+        }
+
+        .container button:hover {
+            opacity: 0.8;
+        }
+
+        #colorCode {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        /*time display*/
+        .clock-container{
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px 50px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        #time{
+            font-size: 40px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /*counter based*/
+
+        .counter-container{
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        #counterValue{
+            font-size: 50px;
+            margin: 20px 0;
+            color: black;
+            transition: color 0.3s ease;
+        }
+        .counter-container button{
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+    </style>
+</head>
+
+<body>
+    <h1 id="mainHeading">Heading</h1>
+
+    <input type="text" id="headingInput" placeholder="Enter new heading">
+    <button onclick="setCustomHeading()">Update Heading</button>
+
+
+    <!--Random color change-->
+
+    <div class="container">
+        <h2>Random Background Color</h2>
+        <button onclick="changeBackground()">Change Color</button>
+        <p id="colorCode">RGB: </p>
+    </div>
+
+    <!-- time display-->
+     
+    <div class="clock-container">
+        <h1>Current Time</h1>
+        <div id="time">00:00:00</div>
+    </div>
+
+    <!--counter based-->
+
+    <div class="counter-container">
+        <h1>State Based Counter</h1>
+        <p id="counterValue">0</p>
+        <button onclick="updateCounter(-1)">Decrease</button>
+        <button onclick="updateCounter(1)">Increase</button>
+    </div>
+
+    <script>
+        function setCustomHeading() {
+
+            const inputValue = document.getElementById('headingInput').value;
+
+
+            const heading = document.getElementById('mainHeading');
+            heading.innerText = inputValue || "Default Heading";
+
+
+            const hue = Math.floor(Math.random() * 360);
+            const saturation = 70;
+            const lightness = 50;
+
+
+            heading.style.color = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+        }
+
+
+        //Random background color
+        function changeBackground() {
+
+            const r = Math.floor(Math.random() * 256);
+            const g = Math.floor(Math.random() * 256);
+            const b = Math.floor(Math.random() * 256);
+
+
+            const color = `rgb(${r}, ${g}, ${b})`;
+
+
+            document.body.style.backgroundColor = color;
+
+
+            document.getElementById("colorCode").innerText = "RGB: " + color;
+        }
+
+        //time display
+
+        function updateTime() {
+            const now = new Date();
+
+            const formattedTime = now.toLocaleTimeString();
+            
+            document.getElementById("time").innerText = formattedTime;
+
+            setInterval(updateTime, 1000);
+
+            updateTime();
+        }
+        // counter based
+
+        let counter = 0;
+        function updateCounter(change){
+            counter += change;
+
+            const counterDisplay = document.getElementById("counterValue");
+            counterDisplay.textContent = counter;
+             
+            if(counter > 0){
+                counterDisplay.style.color = "green";
+            }else if (counter < 0){
+                counterDisplay.style.color = "red";
+            } else {
+                counterDisplay.style.color = "black";
+            }
+        }
+    </script>
+
+
+</body>
+
+</html>
